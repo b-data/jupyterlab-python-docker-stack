@@ -9,13 +9,13 @@ workflow:
       variables:
         BASE_IMAGE: "$CUDA_BASE_IMAGE"
         BASE_IMAGE_TAG: "$CUDA_BASE_IMAGE_TAG"
-    - if: $CI_COMMIT_BRANCH == "freeze-version" && $CUDA_BASE_IMAGE == null && $PYTHON_VERSION =~ /^3.12/
+    - if: $CI_COMMIT_BRANCH == "freeze-version" && $CUDA_BASE_IMAGE == null && $PYTHON_VERSION =~ /^3.14/
       variables:
-        BASE_IMAGE_TAG: "12"
-    - if: $CI_COMMIT_BRANCH == "freeze-version" && $CUDA_BASE_IMAGE == "ubuntu" && $PYTHON_VERSION =~ /^3.12/
+        BASE_IMAGE_TAG: "13"
+    - if: $CI_COMMIT_BRANCH == "freeze-version" && $CUDA_BASE_IMAGE == "ubuntu" && $PYTHON_VERSION =~ /^3.14/
       variables:
         BASE_IMAGE: "$CUDA_BASE_IMAGE"
-        BASE_IMAGE_TAG: "22.04"
+        BASE_IMAGE_TAG: "24.04"
     - if: $CI_COMMIT_BRANCH
 
 .before-script-build: &before-script-build
