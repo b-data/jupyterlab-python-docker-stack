@@ -116,11 +116,17 @@ COPY --from=glfsi /usr/local /usr/local
 USER root
 
 RUN dpkgArch="$(dpkg --print-architecture)" \
-  ## Unminimise if the system has been minimised
-  && if [ $(command -v unminimize) ]; then \
-    yes | unminimize; \
-  fi \
   && apt-get update \
+  ## Unminimise if the system has been minimised
+  && if [ "${BASE_IMAGE%:*}" = "ubuntu" ]; then \
+    if [ ! $(command -v unminimize) ]; then \
+      apt-get -y install --no-install-recommends unminimize; \
+    fi; \
+    sed -i "s/apt-get upgrade/#apt-get upgrade/g" "$(which unminimize)"; \
+    yes | unminimize; \
+    sed -i "s/#apt-get upgrade/apt-get upgrade/g" "$(which unminimize)"; \
+  fi \
+  ## Base packages
   && apt-get -y install --no-install-recommends \
     bash-completion \
     build-essential \
